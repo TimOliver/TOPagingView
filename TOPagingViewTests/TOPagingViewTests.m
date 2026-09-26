@@ -122,7 +122,20 @@
 
 - (void)setUp {
     [super setUp];
-    _window = [[UIWindow alloc] initWithFrame:CGRectMake(0, 0, 375, 812)];
+
+    // Native springs need a window attached to the host app's active scene.
+    // A scene-less window can complete its animations without displaying them.
+    UIWindowScene *windowScene = nil;
+    for (UIScene *const scene in UIApplication.sharedApplication.connectedScenes) {
+        if ([scene isKindOfClass:UIWindowScene.class] && scene.activationState == UISceneActivationStateForegroundActive) {
+            windowScene = (UIWindowScene *)scene;
+            break;
+        }
+    }
+
+    NSAssert(windowScene != nil, @"A foreground scene is required for animation tests.");
+    _window = [[UIWindow alloc] initWithWindowScene:windowScene];
+    _window.frame = CGRectMake(0, 0, 375, 812);
     [self _installPagingViewWithDataSource:[[TOUnitTestDataSource alloc] init] configure:nil];
 }
 
