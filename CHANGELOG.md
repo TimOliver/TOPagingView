@@ -1,3 +1,10 @@
+1.6.1 Release Notes (2026-12-21)
+=============================================================
+
+## Fixed
+
+* Fixed Swift Package Manager builds failing with "header '../TOPagingView.h' not found". The package's module map was declared as a framework module, so its headers were looked up inside a framework that doesn't exist.
+
 1.6.0 Release Notes (2026-09-29)
 =============================================================
 
