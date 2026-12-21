@@ -1,4 +1,4 @@
-framework module TOPagingView {
+module TOPagingView {
     header "../TOPagingView.h"
     header "../TOPagingViewTypes.h"
     header "../TOPagingViewPage.h"
